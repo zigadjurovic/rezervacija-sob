@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Guest;
 use App\Models\Room;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -17,11 +16,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
         $enoposteljna = Room::create(['number' => '101', 'name' => 'Enoposteljna soba', 'capacity' => 1, 'price_per_night' => 45, 'has_balcony' => false]);
         $dvoposteljna = Room::create(['number' => '102', 'name' => 'Dvoposteljna soba', 'capacity' => 2, 'price_per_night' => 70, 'has_balcony' => true]);
         $druzinska = Room::create(['number' => '201', 'name' => 'Družinska soba', 'capacity' => 4, 'price_per_night' => 110, 'has_balcony' => true, 'description' => 'Velika soba z zakonsko posteljo in dvema ležiščema.']);
